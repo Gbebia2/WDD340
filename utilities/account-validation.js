@@ -106,5 +106,58 @@ validate.checkLoginData = async (req, res, next) => {
   next()
 }
 
+/* ******************************
+ * Update Account Info Validation Rules
+ * ***************************** */
+validate.updateRules = () => {
+  return [
+    body("account_firstname").trim().escape().notEmpty().withMessage("First name is required."),
+    body("account_lastname").trim().escape().notEmpty().withMessage("Last name is required."),
+    body("account_email").trim().isEmail().normalizeEmail().withMessage("A valid email is required."),
+  ];
+};
+
+validate.checkUpdateData = async (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    const nav = await utilities.getNav();
+    res.render("account/update", {
+      errors,
+      title: "Update Account",
+      nav,
+      account: req.body,
+    });
+    return;
+  }
+  next();
+};
+
+/* ******************************
+ * Password Change Validation Rules
+ * ***************************** */
+validate.passwordRules = () => {
+  return [
+    body("account_password")
+      .trim()
+      .notEmpty()
+      .isStrongPassword({ minLength: 12, minLowercase: 1, minUppercase: 1, minNumbers: 1, minSymbols: 1 })
+      .withMessage("Password does not meet requirements."),
+  ];
+};
+
+validate.checkPasswordData = async (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    const nav = await utilities.getNav();
+    res.render("account/update", {
+      errors,
+      title: "Change Password",
+      nav,
+      account: req.body,
+    });
+    return;
+  }
+  next();
+};
 
 module.exports = validate

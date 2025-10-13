@@ -30,5 +30,30 @@ router.post(
   utilities.handleErrors(accountController.accountLogin)
 )
 
+// Deliver the update form
+router.get("/update/:accountId", utilities.checkJWTToken, utilities.handleErrors(accountController.buildUpdateAccount));
+
+// Process account info update
+router.post(
+  "/update/:accountId",
+  regValidate.updateRules(),   
+  regValidate.checkUpdateData,
+  utilities.handleErrors(accountController.updateAccount)
+);
+
+// Process password change
+router.post(
+  "/update-password",
+  regValidate.passwordRules(),    
+  regValidate.checkPasswordData, 
+  utilities.handleErrors(accountController.updatePassword)
+);
+
+// Route to log out
+router.get("/logout", (req, res) => {
+  res.clearCookie("jwt"); 
+  req.flash("message", "You have been logged out.");
+  res.redirect("/"); 
+});
 
 module.exports = router

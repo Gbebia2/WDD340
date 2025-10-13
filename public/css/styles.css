@@ -475,3 +475,62 @@ footer p a.error-link {
   border: 1px solid #f5c6cb;
   list-style: none;
 }
+
+.account-update-form form {
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+.account-update-form h2 {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.account-update-form label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.account-update-form input[type="text"],
+.account-update-form input[type="email"],
+.account-update-form input[type="password"] {
+  width: 100%;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.account-update-form button {
+  padding: 0.6rem 1.2rem;
+  background-color: #0077cc;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.account-update-form button:hover {
+  background-color: #005fa3;
+}
+
+.account-update-form ul.errors {
+  background-color: #ffe5e5;
+  border: 1px solid #ff4d4d;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+  list-style-type: none;
+  color: #a00;
+}
+
+.account-update-form ul.errors li {
+  margin-bottom: 0.25rem;
+}

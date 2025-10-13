@@ -26,4 +26,29 @@ async function getAccountByEmail (account_email) {
   }
 }
 
-module.exports = {registerAccount, getAccountByEmail}
+async function getAccountById(accountId) {
+  const result = await pool.query(
+    "SELECT account_id, account_firstname, account_lastname, account_email FROM account WHERE account_id = $1",
+    [accountId]
+  );
+  return result.rows[0];
+}
+
+async function updateAccountInfo(accountId, firstName, lastName, email) {
+  const result = await pool.query(
+    "UPDATE account SET account_firstname=$1, account_lastname=$2, account_email=$3 WHERE account_id=$4",
+    [firstName, lastName, email, accountId]
+  );
+  return result.rowCount;
+}
+
+async function updateAccountPassword(accountId, hashedPassword) {
+  const result = await pool.query(
+    "UPDATE account SET account_password=$1 WHERE account_id=$2",
+    [hashedPassword, accountId]
+  );
+  return result.rowCount;
+}
+
+
+module.exports = {registerAccount, getAccountByEmail, getAccountById, updateAccountInfo, updateAccountPassword}

@@ -110,12 +110,74 @@ async function accountLogin(req, res) {
  * ************************** */
 async function buildAccountManagement (req, res, next) {
   const nav = await utilities.getNav()
+  const account = res.locals.accountData;
+  
   res.render("account/management", {
     title: "Account Management",
     nav,
     message: req.flash("message"),
     errors: [],
+    account,
   })
 }
 
-module.exports = { buildLogin, buildRegister, registerAccount, accountLogin, buildAccountManagement }
+async function buildUpdateAccount(req, res, next) {
+  const nav = await utilities.getNav();
+  const accountId = req.params.accountId;
+  const account = await accountModel.getAccountById(accountId);
+
+  if (!account) {
+    req.flash("message", "Account not found");
+    return res.redirect("/account/");
+  }
+
+  res.render("account/update", {
+    title: "Update Account",
+    nav,
+    errors: [],
+    account,
+  });
+}
+
+async function updateAccount(req, res) {
+  const nav = await utilities.getNav();
+  const { account_id, account_firstname, account_lastname, account_email } = req.body;
+
+  const result = await accountModel.updateAccountInfo(account_id, account_firstname, account_lastname, account_email);
+
+  if (!result) {
+    req.flash("message", "Update failed. Try again.");
+    return res.redirect(`/account/update/${account_id}`);
+  }
+
+  req.flash("message", "Account info updated successfully.");
+  res.redirect("/account/");
+}
+
+async function updatePassword(req, res) {
+  const nav = await utilities.getNav();
+  const { account_id, account_password } = req.body;
+
+  const hashedPassword = await bcrypt.hash(account_password, 10);
+  const result = await accountModel.updateAccountPassword(account_id, hashedPassword);
+
+  if (!result) {
+    req.flash("message", "Password update failed. Try again.");
+    return res.redirect(`/account/update/${account_id}`);
+  }
+
+  req.flash("message", "Password updated successfully.");
+  res.redirect("/account/");
+}
+
+
+module.exports = { 
+  buildLogin, 
+  buildRegister, 
+  registerAccount, 
+  accountLogin, 
+  buildAccountManagement, 
+  buildUpdateAccount, 
+  updateAccount, 
+  updatePassword 
+}

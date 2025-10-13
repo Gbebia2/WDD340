@@ -1,6 +1,12 @@
-<h1>Account Management</h1>
-<p>You're logged in</p>
+<h1><%= title %></h1>
 
-<% if (message.length > 0) { %>
-  <div class="flash-message"><%= notice %></div>
+<% if (account) { %>
+  <h2>Welcome <%= account.account_firstname %></h2>
+
+  <% if (account.account_type === 'Employee' || account.account_type === 'Admin') { %>
+    <h3>Inventory Management</h3>
+    <p><a href="/inv">Go to Inventory Management</a></p>
+  <% } %>
+
+  <p><a href="/account/update/<%= account.account_id %>">Update Account Information</a></p>
 <% } %>

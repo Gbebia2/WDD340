@@ -1,32 +1,33 @@
-// Needed Resources
+// Needed Resources 
 const express = require("express")
 const router = new express.Router()
 const invController = require("../controllers/invController")
 const utilities = require("../utilities")
 const invValidation = require("../utilities/inventory-validation")
 
-
-// Route to build inventory by classification view
+// Public routes
 router.get("/type/:classificationId", utilities.handleErrors(invController.buildByClassificationId));
-// Route to deliver a specific vehicle detail view
 router.get('/detail/:invId', utilities.handleErrors(invController.buildDetailView))
-// Route to trigger a test error 
 router.get("/trigger-error", utilities.handleErrors(invController.triggerError))
-// Route to render the management view
-router.get("/", utilities.handleErrors(invController.showManagement));
-// Deliver the add-classification form
-router.get('/classification/add', utilities.handleErrors(invController.buildAddClassification));
 
-// Handle form submission with server-side validation
+// Management view (admin/employee only)
+router.get("/", utilities.checkEmployee, utilities.handleErrors(invController.showManagement));
+
+// Add-classification routes (admin/employee only)
+router.get('/classification/add', utilities.checkEmployee, utilities.handleErrors(invController.buildAddClassification));
 router.post(
   '/classification/add',
+  utilities.checkEmployee,
   invValidation.classificationRules(),
   invValidation.checkClassificationData,
   utilities.handleErrors(invController.addClassification)
 )
-router.get("/inventory/add", utilities.handleErrors(invController.buildAddInventory))
+
+// Add-inventory routes (admin/employee only)
+router.get("/inventory/add", utilities.checkEmployee, utilities.handleErrors(invController.buildAddInventory))
 router.post(
   "/inventory/add",
+  utilities.checkEmployee,
   invValidation.inventoryRules(),
   invValidation.checkInventoryData,
   utilities.handleErrors(invController.addInventory)

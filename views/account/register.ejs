@@ -33,6 +33,18 @@
   pattern="^(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{12,}$"
   title="Password must be at least 12 characters long, contain one uppercase letter, one number, and one special character.">
 
+  <input type="checkbox" id="showPassword">
+  <label for="showPassword">Show Password</label>
+
   <button type="submit">Register</button>
   </form>
 </div>
+
+<script>
+  const passwordInput = document.getElementById('account_password');
+  const showPasswordCheckbox = document.getElementById('showPassword');
+
+  showPasswordCheckbox.addEventListener('change', () => {
+    passwordInput.type = showPasswordCheckbox.checked ? 'text' : 'password';
+  });
+</script>

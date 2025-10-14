@@ -50,6 +50,7 @@ invCont.showManagement = async function (req, res, next) {
     title: 'Inventory Management',
     nav,
     message,
+    searchResults: [],
   });
 };
 
@@ -170,5 +171,23 @@ invCont.addInventory = async function (req, res, next) {
         });
     }
 };
+
+// Search inventory view
+invCont.searchInventory = async function (req, res, next) {
+  try {
+    const searchTerm = req.query.q || ''; 
+    const data = await invModel.searchInventory(searchTerm);
+    const nav = await utilities.getNav();
+
+    res.render('inventory/management', { 
+      title: `Search results for "${searchTerm}"`,
+      nav,
+      searchResults: data
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
 
 module.exports = invCont

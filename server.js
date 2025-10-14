@@ -43,6 +43,13 @@ app.use(function(req, res, next){
   res.locals.messages = require('express-messages')(req, res)
   next()
 })
+
+// Cleanup lingering message leftovers
+app.use((req, res, next) => {
+  res.locals.message = null
+  next()
+})
+
 app.use(utilities.checkJWTToken)
 
 /* ***********************

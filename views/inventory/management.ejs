@@ -1,14 +1,32 @@
-<% if (title) { %>
-    <h1><%= title %></h1>
+<% if (title) { %> 
+  <h1><%= title %></h1>
 <% } %>
 
 <% if (message && message.length > 0) { %>
-    <div class="flash-message">
-        <p><%= message %></p>
-    </div>
+  <div class="flash-message">
+      <p><%= message %></p>
+  </div>
 <% } %>
+
+<!-- Search Form -->
+<form action="/inv/search" method="get" class="search-form">
+  <input type="text" name="q" placeholder="Search by make or model" required>
+  <button type="submit">Search</button>
+</form>
 
 <ul>
   <li><a href="/inv/classification/add" class="inventory-link">Add New Classification</a></li>
   <li><a href="/inv/item/add" class="inventory-link">Add New Inventory Item</a></li>
 </ul>
+
+<!-- Search results (if any) -->
+<% if (searchResults && searchResults.length > 0) { %>
+  <h2>Search Results</h2>
+  <ul>
+    <% searchResults.forEach(item => { %>
+      <li><%= item.inv_make %> <%= item.inv_model %> (<a href="/inv/detail/<%= item.inv_id %>">View</a>)</li>
+    <% }) %>
+  </ul>
+<% } else if (searchResults) { %>
+  <p>No results found.</p>
+<% } %>

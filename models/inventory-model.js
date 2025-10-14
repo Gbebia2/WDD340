@@ -89,5 +89,23 @@ async function addInventory({
   }
 }
 
+/* ***************************
+ * Search inventory by make or model
+ * ***************************/
+async function searchInventory(searchTerm) {
+  try {
+    const sql = `
+      SELECT * FROM public.inventory
+      WHERE LOWER(inv_make) LIKE LOWER($1)
+         OR LOWER(inv_model) LIKE LOWER($1)
+      ORDER BY inv_make, inv_model
+    `;
+    const result = await pool.query(sql, [`%${searchTerm}%`]);
+    return result.rows;
+  } catch (error) {
+    console.error("searchInventory error:", error);
+    throw error;
+  }
+}
 
-module.exports = {getClassifications, getInventoryByClassificationId, getVehicleById, addClassification, addInventory};
+module.exports = {getClassifications, getInventoryByClassificationId, getVehicleById, addClassification, addInventory, searchInventory};

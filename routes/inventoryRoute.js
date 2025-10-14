@@ -9,6 +9,8 @@ const invValidation = require("../utilities/inventory-validation")
 router.get("/type/:classificationId", utilities.handleErrors(invController.buildByClassificationId));
 router.get('/detail/:invId', utilities.handleErrors(invController.buildDetailView))
 router.get("/trigger-error", utilities.handleErrors(invController.triggerError))
+router.get('/search', utilities.handleErrors(invController.searchInventory));
+
 
 // Management view (admin/employee only)
 router.get("/", utilities.checkEmployee, utilities.handleErrors(invController.showManagement));
